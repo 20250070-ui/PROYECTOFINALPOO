@@ -12,6 +12,7 @@ package ComplejoDeportivo;
 public class Reserva
 {
     private static int correlativo;
+    private static int correlativoComprobante;
     private int numero, horaInicio,horaFin, duracion, numComprobante, fecha;
     private String dniTitular, codCancha, estado, estadoAdelanto;
     private String dniRecepcionista, dniEncargado;
@@ -27,6 +28,7 @@ public class Reserva
     private String[] descripcionIncidencia;
     private double[] montoIncidencia;
     private int contadorIncidencias;
+    
 
     public Reserva(String dniTitular, String codCancha, int fecha, int horaInicio, int duracion)
     {
@@ -86,6 +88,14 @@ public class Reserva
     {
         correlativo++;
         this.numero = correlativo;
+    }
+    public void asignarNumComprobante() 
+    {
+        if (numComprobante == 0)
+        {
+            correlativoComprobante++;
+            numComprobante = correlativoComprobante;
+        }
     }
 
     public static int getCorrelativo() {

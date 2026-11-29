@@ -73,25 +73,25 @@ public class GestionEmpleado
         
     }
     
-    public void eliminar(String dni)
+    public void eliminar(String dni) 
     {
-        boolean noencontrado = true;
-        for(int i=0;i<conta;i++)
+        int pos = buscarPosPorDni(dni);
+
+        if (pos == -1) 
         {
-            if(Contratados[i].getDni().equalsIgnoreCase(dni))
+            javax.swing.JOptionPane.showMessageDialog(null, "Empleado no encontrado");
+        } 
+        else 
+        {
+            for (int i = pos; i < conta - 1; i++) 
             {
-                Contratados[i].setNombre("Eliminado");
-                Contratados[i].setApellido("Eliminado");
-                Contratados[i].setUsuario("Eliminado");
-                Contratados[i].setContra("Eliminado");
-                noencontrado = false;
-                JOptionPane.showMessageDialog(null, "Empleado eliminado");
+                Contratados[i] = Contratados[i + 1];
             }
-        }
-        
-        if (noencontrado)
-        {
-            JOptionPane.showMessageDialog(null, "No se encontro");
+
+            Contratados[conta - 1] = null;
+             conta--;
+
+            javax.swing.JOptionPane.showMessageDialog(null, "Empleado eliminado");
         }
     }
     
@@ -154,18 +154,17 @@ public class GestionEmpleado
          JOptionPane.showMessageDialog(null, "No existe");
         }
     }
-     public Empleado obtenerEmpleado(String dni)
+     public Empleado obtenerEmpleado(String usuario)
     {
-    for (int i = 0; i < conta; i++) 
-    {
-        if (Contratados[i].getDni().equalsIgnoreCase(dni)) 
+        for (int i = 0; i < conta; i++) 
         {
-            return Contratados[i];
+            if (Contratados[i].getUsuario().equalsIgnoreCase(usuario)) 
+            {
+                return Contratados[i];
+            }
         }
-            
-    }
-    return null;
-   }
+        return null;
+}
     
     
 

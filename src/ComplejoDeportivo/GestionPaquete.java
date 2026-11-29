@@ -69,27 +69,46 @@ public class GestionPaquete
         
     
     }
-     public void eliminar(String nombre)
+     public void eliminar(String nombre) 
      {
         boolean noencontrado = true;
-        for(int i=0;i<conta;i++)
+        for (int i = 0; i < conta; i++) 
         {
-          if(Paquete[i].getNombre().equalsIgnoreCase(nombre))
-             {
-               Paquete[i].setNombre("Eliminado");
+            if (Paquete[i].getNombre().equalsIgnoreCase(nombre))
+            {
+                Paquete[i].setNombre("Eliminado");
                 noencontrado = false;
                 JOptionPane.showMessageDialog(null, "Paquete eliminado");
-             }
-       }
+            }
+        }
 
-       if (noencontrado)
+        if (noencontrado) 
         {
-          JOptionPane.showMessageDialog(null, "No se encontro registro");
-         }
-     } 
-     public void modificar()
+            JOptionPane.showMessageDialog(null, "No se encontro registro");
+        }
+    }
+
+    public boolean modificar(String nombre, double precio, ServiciosAdicionales[] servicios) 
     {
-     //falta pq no se   
+        int pos = -1;
+        for (int i = 0; i < conta; i++)
+        {
+            if (Paquete[i].getNombre().equalsIgnoreCase(nombre))
+            {
+                pos = i;
+                break;
+            }
+        }
+
+        if (pos == -1) 
+        {
+            return false;
+        }
+
+        Paquete[pos].setPrecio(precio);
+        Paquete[pos].setServicios(servicios);
+
+        return true;
     }
    
       public void BUSCAR(String nombre)

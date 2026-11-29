@@ -65,34 +65,55 @@ public class GestionCancha
  
     public void eliminar(String codigo)
     {
-        boolean noencontrado = true;
-        for(int i=0;i<conta;i++)
-        {
-            if(Canchas[i].getCodigo().equalsIgnoreCase(codigo))
-            {
-                Canchas[i].setNombre("Eliminado");
-                Canchas[i].setEstado("Eliminado");
-                noencontrado = false;
-                JOptionPane.showMessageDialog(null, "Registro de cancha eliminado");
-            }
-        }
-        
-        if (noencontrado)
+        int pos = buscarPosPorCodigo(codigo);
+
+        if (pos == -1) 
         {
             JOptionPane.showMessageDialog(null, "No se encontro registro");
+        } 
+        else 
+        {
+            for (int i = pos; i < conta - 1; i++) 
+            {
+                Canchas[i] = Canchas[i + 1];
+            }
+
+            Canchas[conta - 1] = null;
+            conta--;
+
+            JOptionPane.showMessageDialog(null, "Registro de cancha eliminado");
         }
     }
     
-    public boolean Modificar(String codigo, String nombre, double tarifaB, String estado) {
+    public boolean Modificar(String codigo, String nombre, double tarifaB, String estado, String tipo) 
+    {
         int pos = buscarPosPorCodigo(codigo);
-        if (pos == -1) {
+
+        if (pos == -1) 
+        {
             return false;
         }
 
-        Cancha can = Canchas[pos];
-        can.setNombre(nombre);
+        Cancha can;
+
+        if (tipo.equals("Fútbol 5"))
+        {
+            can = new Fut5(estado, nombre, Canchas[pos].getHorario());
+        } 
+        else if (tipo.equals("Fútbol 7")) 
+        {
+            can = new Fut7(estado, nombre, Canchas[pos].getHorario());
+        } 
+        else
+        {
+            can = new Fut11(estado, nombre, Canchas[pos].getHorario());
+        }
+
+        can.setCodigo(codigo);
         can.setTarifaB(tarifaB);
-        can.setEstado(estado);
+
+        Canchas[pos] = can;
+
         return true;
     }
 

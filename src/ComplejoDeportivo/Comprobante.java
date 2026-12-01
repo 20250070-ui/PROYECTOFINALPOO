@@ -274,23 +274,7 @@ public abstract class Comprobante
     this.nombreCancha = canchas.getCodigo() + " - " + canchas.getNombre();
    }
 
-    public String VERINFO() {
-        return  "Numero:" + numero + 
-                "\n" + datosCliente() +
-                "\n Alquiler de cancha:" + alquiler + 
-                "\n Descuento=" + descuento +
-                "\n Servicios(S/):" + servicios +
-                "\n detalleServicios=" + detalleServicios + 
-                "\n Paquetes(S/):" + paquetes +
-                "\n detallePaquetes=" + detallePaquetes +                 
-                "\n Incidencias(S/):" + incidencias +
-                "\n detalleIncidencias=" + detalleIncidencias +                
-                "\n Adelanto=" + adelanto +
-                "\nSubtotal: S/ " + subtotal() +
-                "\nIGV (18%): S/ " + IGV()+
-                "\nTOTAL: S/ " + total()+
-                "\nSaldo a pagar:"    + saldo();           
-    }
+   
     
     
 

@@ -20,6 +20,7 @@ public class FrmMenuPrincipal extends javax.swing.JFrame {
     private GestionPaquete gp;
     private GestionJugador gj;
     private GestionReserva gr;
+    private GestionComprobante gComp;
 
     /**
      * Creates new form FrmMenuPrincipal
@@ -27,7 +28,7 @@ public class FrmMenuPrincipal extends javax.swing.JFrame {
     public FrmMenuPrincipal() {
         initComponents();
     }
-    public FrmMenuPrincipal(GestionEmpleado ge, Empleado empleado, GestionCancha gc, GestionServicio gs, GestionPaquete gp, GestionJugador gj, GestionReserva gr) {
+    public FrmMenuPrincipal(GestionEmpleado ge, Empleado empleado, GestionCancha gc, GestionServicio gs, GestionPaquete gp, GestionJugador gj, GestionReserva gr, GestionComprobante gComp) {
         initComponents();
         this.ge = ge;
         this.empleado = empleado;
@@ -36,20 +37,20 @@ public class FrmMenuPrincipal extends javax.swing.JFrame {
         this.gp = gp;
         this.gj = gj;
         this.gr = gr;
+        this.gComp = gComp;
 
         jMenu1.setVisible(false);
         jMenu2.setVisible(false);
         jMenu3.setVisible(false);
 
-        if (empleado instanceof Administrador) 
-        {
+        if (empleado instanceof Administrador) {
             jMenu1.setVisible(true);
-        } 
+        }
         else if (empleado instanceof Recepcionista) 
         {
             jMenu2.setVisible(true);
         } 
-        else if (empleado instanceof EncargadodeCancha) 
+        else if (empleado instanceof EncargadodeCancha)
         {
             jMenu3.setVisible(true);
         }
@@ -274,7 +275,7 @@ public class FrmMenuPrincipal extends javax.swing.JFrame {
 
     private void jMenuItem13ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem13ActionPerformed
         // TODO add your handling code here:
-        ventanaInicioSesion ventana = new ventanaInicioSesion(ge, gc, gs, gp, gj, gr);
+        ventanaInicioSesion ventana = new ventanaInicioSesion(ge, gc, gs, gp, gj, gr, gComp);
         ventana.setVisible(true);
         ventana.setLocationRelativeTo(null);
         this.dispose();
@@ -288,7 +289,7 @@ public class FrmMenuPrincipal extends javax.swing.JFrame {
 
     private void jMenuItem9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem9ActionPerformed
         // TODO add your handling code here:
-        FrmComprobante ventana = new FrmComprobante(gr, gc, gj);
+       FrmComprobante ventana = new FrmComprobante(gr, gc, gj, gComp);
         ventana.setVisible(true);
         ventana.setLocationRelativeTo(null);
     }//GEN-LAST:event_jMenuItem9ActionPerformed

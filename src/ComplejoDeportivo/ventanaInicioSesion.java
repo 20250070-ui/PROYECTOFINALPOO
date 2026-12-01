@@ -19,6 +19,7 @@ public class ventanaInicioSesion extends javax.swing.JFrame
     private GestionPaquete gp;
     private GestionJugador gj;
     private GestionReserva gr;
+    private GestionComprobante gComp;
 
     /**
      * Creates new form ventanaInicioSesion
@@ -35,8 +36,9 @@ public class ventanaInicioSesion extends javax.swing.JFrame
         this.gp = new GestionPaquete();
         this.gj = new GestionJugador();
         this.gr = new GestionReserva(gc, gj);
+        this.gComp = new GestionComprobante(gr, gc, gj);
     }
-    public ventanaInicioSesion(GestionEmpleado ge, GestionCancha gc, GestionServicio gs, GestionPaquete gp, GestionJugador gj, GestionReserva gr) {
+    public ventanaInicioSesion(GestionEmpleado ge, GestionCancha gc, GestionServicio gs, GestionPaquete gp, GestionJugador gj, GestionReserva gr, GestionComprobante gComp) {
         initComponents();
         this.ge = ge;
         this.gc = gc;
@@ -44,6 +46,7 @@ public class ventanaInicioSesion extends javax.swing.JFrame
         this.gp = gp;
         this.gj = gj;
         this.gr = gr;
+        this.gComp = gComp;
     }
 
     /**
@@ -159,7 +162,7 @@ public class ventanaInicioSesion extends javax.swing.JFrame
                 {
                      javax.swing.JOptionPane.showMessageDialog(this, "Bienvenido");
 
-                     FrmMenuPrincipal menu = new FrmMenuPrincipal(ge, empleado, gc, gs, gp, gj, gr);
+                     FrmMenuPrincipal menu = new FrmMenuPrincipal(ge, empleado, gc, gs, gp, gj, gr, gComp);
                      menu.setVisible(true);
                      menu.setLocationRelativeTo(null);
 

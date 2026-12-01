@@ -143,56 +143,65 @@ public class FrmAgenda extends javax.swing.JFrame {
         if (fechaTexto.isEmpty()) 
         {
             JOptionPane.showMessageDialog(this, "Ingrese una fecha");
+        }
+        else if (fechaTexto.matches("[0-9]+") == false) 
+        {
+            JOptionPane.showMessageDialog(this, "Ingrese una fecha valida");
         } 
         else 
         {
             int fecha = Integer.parseInt(fechaTexto);
 
-            modelo.setRowCount(0);
-
-            for (int i = 0; i < gc.getConta();i++) 
+            if (Fecha.esValida(fecha) == false) 
             {
-                Cancha cancha = gc.get(i);
+                JOptionPane.showMessageDialog(this, "Ingrese una fecha valida");
+            }
+            else 
+            {
+                modelo.setRowCount(0);
 
-                for (int hora = 8; hora < 23; hora++) 
+                for (int i = 0; i < gc.getConta();i++) 
                 {
-                    boolean ocupada = false;
-                    int numeroReserva = 0;
+                    Cancha cancha = gc.get(i);
 
-                    for (int j = 0; j < gr.getContador(); j++)
+                    for (int hora = 8; hora < 23;hora++)
                     {
-                        Reserva r = gr.obtenerreservaPorPosicion(j);
+                        boolean ocupada = false;
+                        int numeroReserva = 0;
 
-                        if (r.getFecha() == fecha && r.getCodCancha().equals(cancha.getCodigo()) && !r.getEstado().equals("Cancelada")
-                                && hora >= r.getHoraInicio()
-                                && hora < r.getHoraFin()) 
-                        {
-                            ocupada = true;
-                            numeroReserva = r.getNumero();
-                            break;
+                        for (int j = 0; j < gr.getContador(); j++) {
+                            Reserva r = gr.obtenerreservaPorPosicion(j);
+
+                            if (r.getFecha() == fecha
+                                    && r.getCodCancha().equals(cancha.getCodigo())
+                                    && !r.getEstado().equals("Cancelada")
+                                    && hora >= r.getHoraInicio()
+                                    && hora < r.getHoraFin()) {
+                                ocupada = true;
+                                numeroReserva = r.getNumero();
+                                break;
+                            }
                         }
-                    }
 
-                    if (ocupada) 
-                    {
-                        modelo.addRow(new Object[]{
-                            cancha.getCodigo(),
-                            hora + ":00",
-                            "Ocupada",
-                            numeroReserva
-                        });
-                    } 
-                    else {
-                        modelo.addRow(new Object[]{
-                            cancha.getCodigo(),
-                            hora + ":00",
-                            "Disponible",
-                            "-"
-                        });
+                        if (ocupada) {
+                            modelo.addRow(new Object[]{
+                                cancha.getCodigo(),
+                                hora + ":00",
+                                "Ocupada",
+                                numeroReserva
+                            });
+                        } else {
+                            modelo.addRow(new Object[]{
+                                cancha.getCodigo(),
+                                hora + ":00",
+                                "Disponible",
+                                "-"
+                            });
+                        }
                     }
                 }
             }
-}
+        }
     }//GEN-LAST:event_jButton1ActionPerformed
 
     /**

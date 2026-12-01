@@ -17,18 +17,20 @@ public class FrmComprobante extends javax.swing.JFrame {
     private GestionCancha gc;
     private Reserva reservaSeleccionada;
     private GestionJugador gj;
+    private GestionComprobante gComp;
     /**
      * Creates new form FrmComprobante
      */
     public FrmComprobante() {
         initComponents();
     }
-    public FrmComprobante(GestionReserva gr, GestionCancha gc, GestionJugador gj) {
+    public FrmComprobante(GestionReserva gr, GestionCancha gc, GestionJugador gj, GestionComprobante gComp) {
         initComponents();
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         this.gr = gr;
         this.gc = gc;
         this.gj = gj;
+        this.gComp = gComp;
     }
 
     /**
@@ -391,10 +393,10 @@ public class FrmComprobante extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Reserva encontrada");
 
             reservaSeleccionada = r;
-            r.asignarNumComprobante();
+            
 
             // Mostrar datos de la reserva
-            jTextField1.setText(String.valueOf(r.getNumComprobante()));
+            jTextField1.setText("");
             jTextField2.setText(String.valueOf(r.getNumero()));
             jTextField3.setText(r.getDniTitular());
             jTextField4.setText(r.getCodCancha());
@@ -459,24 +461,35 @@ public class FrmComprobante extends javax.swing.JFrame {
         {
             JOptionPane.showMessageDialog(this, "Primero debe buscar una reserva");
         } 
-        else if (!jRadioButton1.isSelected() && !jRadioButton2.isSelected()) 
-        {
+        else if (!jRadioButton1.isSelected() && !jRadioButton2.isSelected()) {
             JOptionPane.showMessageDialog(this, "Seleccione Boleta o Factura");
-        } 
-        else if (jRadioButton2.isSelected() && (jTextField10.getText().isEmpty() || jTextField11.getText().isEmpty())) 
-        {
-            JOptionPane.showMessageDialog(this, "Ingrese el RUC y la razon social");
         } 
         else 
         {
-            JOptionPane.showMessageDialog(this, "Comprobante generado correctamente");
+            String tipo = "";
+            String ruc = "";
+            String razonSocial = "";
 
-            if (jRadioButton1.isSelected()) {
-                JOptionPane.showMessageDialog(this, "Se genero una Boleta");
+            if (jRadioButton1.isSelected()) 
+            {
+                tipo = "Boleta";
             } 
             else 
             {
-                JOptionPane.showMessageDialog(this, "Se genero una Factura");
+                tipo = "Factura";
+                ruc = jTextField10.getText();
+                razonSocial = jTextField11.getText();
+            }
+
+            Comprobante comprobante = gComp.GENERAR(
+                    reservaSeleccionada.getNumero(), tipo, ruc, razonSocial
+            );
+
+            if (comprobante != null) 
+            {
+                jTextField1.setText(String.valueOf(comprobante.getNumero()));
+
+                JOptionPane.showMessageDialog(this,"Comprobante generado correctamente: " + tipo);
             }
         }
 

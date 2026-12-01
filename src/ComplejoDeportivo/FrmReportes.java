@@ -125,25 +125,41 @@ public class FrmReportes extends javax.swing.JFrame {
         }
     }
 
-    private void CargarJugadoresFrecuentes()
+    
+    private void CargarJugadoresFrecuentes() 
     {
         modelo.setRowCount(0);
-        for (int i = 0; i < gj.getConta();i++) 
+
+        Jugador[] jugadores = new Jugador[gj.getConta()];
+
+        for (int i = 0; i < gj.getConta(); i++) 
         {
-            Jugador jugador = gj.get(i);
+            jugadores[i] = gj.get(i);
+        }
 
-            if (jugador.getReservas() >= 5) 
-            {
-                String[] datos = {
-                    jugador.getDni(),
-                    jugador.getNombre() + " " + jugador.getApellido(),
-                    String.valueOf(jugador.getReservas())
-                };
-
-                modelo.addRow(datos);
+        // Ordenar de mayor a menor cantidad de reservas finalizadas
+        for (int i = 0; i < gj.getConta() - 1; i++) {
+            for (int j = i + 1; j < gj.getConta(); j++) {
+                if (jugadores[i].getReservas() < jugadores[j].getReservas()) {
+                    Jugador auxiliar = jugadores[i];
+                    jugadores[i] = jugadores[j];
+                    jugadores[j] = auxiliar;
+                }
             }
         }
+
+        for (int i = 0; i < gj.getConta(); i++) {
+            String[] datos = {
+                jugadores[i].getDni(),
+                jugadores[i].getNombre() + " " + jugadores[i].getApellido(),
+                String.valueOf(jugadores[i].getReservas())
+            };
+
+            modelo.addRow(datos);
+        }
     }
+
+    
     private void CargarIngresos(int fechaInicio, int fechaFin) {
         modelo.setRowCount(0);
 
@@ -155,30 +171,34 @@ public class FrmReportes extends javax.swing.JFrame {
         int cantidadServicios = 0;
         int cantidadPaquetes = 0;
 
-        for (int i = 0; i < gr.getContador();i++) 
+        for (int i = 0; i < gr.getContador(); i++)
         {
             Reserva r = gr.obtenerreservaPorPosicion(i);
 
-            if (r.getFecha() >= fechaInicio && r.getFecha() <= fechaFin) 
-            {
-                if (r.getEstado().equals("Cancelada") == false) 
-                {
+            if (r.getFecha() >= fechaInicio && r.getFecha() <= fechaFin) {
+                if (r.getEstado().equals("Finalizada")) {
                     Cancha cancha = gc.obtenerCancha(r.getCodCancha());
 
-                    if (cancha != null) 
-                    {
-                        totalAlquiler += r.calcularAlquiler(cancha);
+                    if (cancha != null) {
+                        double alquiler = r.calcularAlquiler(cancha);
+
+                        Jugador jugador = gj.obtenerJugador(r.getDniTitular());
+                        double descuento = 0;
+
+                        if (jugador != null) {
+                            descuento = jugador.Descuento(alquiler);
+                        }
+
+                        totalAlquiler += alquiler - descuento;
                         horasAlquiler += r.getDuracion();
                     }
 
-                    for (int j = 0; j < r.getContadorServicios(); j++) 
-                    {
+                    for (int j = 0; j < r.getContadorServicios(); j++) {
                         totalServicios += r.Servicio(j).subtotal();
                         cantidadServicios += r.Servicio(j).getCantidad();
                     }
 
-                    for (int j = 0; j < r.getContadorPaquetes();j++) 
-                    {
+                    for (int j = 0; j < r.getContadorPaquetes(); j++) {
                         totalPaquetes += r.Paquete(j).subtotal();
                         cantidadPaquetes += r.Paquete(j).getCantidad();
                     }
@@ -186,18 +206,33 @@ public class FrmReportes extends javax.swing.JFrame {
             }
         }
 
-        modelo.addRow(new String[]{"Alquiler de canchas",
+        modelo.addRow(new String[]{
+            "Alquiler de canchas",
             String.valueOf(horasAlquiler),
-            String.format("%.2f", totalAlquiler)});
+            String.format("%.2f", totalAlquiler)
+        });
 
-        modelo.addRow(new String[]{"Servicios adicionales",
+        modelo.addRow(new String[]{
+            "Servicios adicionales",
             String.valueOf(cantidadServicios),
-            String.format("%.2f", totalServicios)});
+            String.format("%.2f", totalServicios)
+        });
 
-        modelo.addRow(new String[]{"Paquetes promocionales",
+        modelo.addRow(new String[]{
+            "Paquetes promocionales",
             String.valueOf(cantidadPaquetes),
-            String.format("%.2f", totalPaquetes)});
+            String.format("%.2f", totalPaquetes)
+        });
+
+        double totalIngresos = totalAlquiler + totalServicios + totalPaquetes;
+
+        modelo.addRow(new String[]{
+            "TOTAL DE INGRESOS",
+            "-",
+            String.format("%.2f", totalIngresos)
+        });
     }
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -367,35 +402,31 @@ public class FrmReportes extends javax.swing.JFrame {
 
     private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
         // TODO add your handling code here:
-        String fechaInicio = this.jTextField1.getText();
-        String fechaFin = this.jTextField2.getText();
-
-        int inicio = Integer.parseInt(fechaInicio);
-        int fin = Integer.parseInt(fechaFin);
-
-        if (Fecha.esValida(inicio) == false || Fecha.esValida(fin) == false) 
+         if (tipoReporte == 0) 
         {
-            JOptionPane.showMessageDialog(this, "Ingrese fechas validas");
+            JOptionPane.showMessageDialog(this, "Seleccione un tipo de reporte");
         } 
-        else if (inicio > fin)
-        {
-            JOptionPane.showMessageDialog(this, "La fecha inicial no puede ser mayor que la final");
-        } 
-        else 
-        {
-            if (tipoReporte == 1) 
-            {
-                this.CargarTabla(inicio, fin);
-            } 
-            else if (tipoReporte == 2)
-            {
-                this.CargarProductividad(inicio, fin);
-            } 
-            else if (tipoReporte == 3) {
-                 this.CargarJugadoresFrecuentes();
-            } 
-            else if (tipoReporte == 4) {
-                this.CargarIngresos(inicio, fin);
+         else if (tipoReporte == 3)
+         {
+            CargarJugadoresFrecuentes();
+        } else if (jTextField1.getText().isEmpty() || jTextField2.getText().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Ingrese las fechas");
+        } else {
+            int inicio = Integer.parseInt(jTextField1.getText());
+            int fin = Integer.parseInt(jTextField2.getText());
+
+            if (Fecha.esValida(inicio) == false || Fecha.esValida(fin) == false) {
+                JOptionPane.showMessageDialog(this, "Ingrese fechas validas");
+            } else if (inicio > fin) {
+                JOptionPane.showMessageDialog(this, "La fecha inicial no puede ser mayor que la final");
+            } else {
+                if (tipoReporte == 1) {
+                    CargarTabla(inicio, fin);
+                } else if (tipoReporte == 2) {
+                    CargarProductividad(inicio, fin);
+                } else if (tipoReporte == 4) {
+                    CargarIngresos(inicio, fin);
+                }
             }
         }
     }//GEN-LAST:event_jButton5ActionPerformed

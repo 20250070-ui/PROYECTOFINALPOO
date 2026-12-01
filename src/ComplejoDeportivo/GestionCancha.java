@@ -117,9 +117,12 @@ public class GestionCancha
         return true;
     }
 
-    public int buscarPosPorCodigo(String codigo) {
-        for (int i = 0; i < conta; i++) {
-            if (Canchas[i].getCodigo().equalsIgnoreCase(codigo)) {
+    public int buscarPosPorCodigo(String codigo) 
+    {
+        for (int i = 0; i < conta; i++) 
+        {
+            if (Canchas[i].getCodigo().equalsIgnoreCase(codigo)) 
+            {
                 return i;
             }
         }

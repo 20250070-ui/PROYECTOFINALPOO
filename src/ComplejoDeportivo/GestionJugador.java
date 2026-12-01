@@ -107,9 +107,11 @@ public class GestionJugador
          }
     }
     
-    public boolean Modificar(String dni, String telefono, String nombre, String apellido, String correo) {
+    public boolean Modificar(String dni, String telefono, String nombre, String apellido, String correo) 
+    {
         int pos = buscarPosPorDni(dni);
-        if (pos == -1) {
+        if (pos == -1) 
+        {
             return false;
         }
 

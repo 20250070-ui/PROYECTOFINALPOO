@@ -97,12 +97,14 @@ public class GestionEmpleado
     
     public boolean Modificar(String dni, String nombre, String apellido, String usuario, String contra) {
         int pos = buscarPosPorDni(dni);
-        if (pos == -1) {
+        if (pos == -1) 
+        {
             return false;
         }
 
         int posUsuario = buscarPosPorUsuario(usuario);
-        if (posUsuario != -1 && posUsuario != pos) {
+        if (posUsuario != -1 && posUsuario != pos) 
+        {
             return false;
         }
 
@@ -114,18 +116,24 @@ public class GestionEmpleado
         return true;
     }
 
-    private int buscarPosPorDni(String dni) {
-        for (int i = 0; i < conta; i++) {
-            if (Contratados[i].getDni().equals(dni)) {
+    private int buscarPosPorDni(String dni) 
+    {
+        for (int i = 0; i < conta; i++) 
+        {
+            if (Contratados[i].getDni().equals(dni)) 
+            {
                 return i;
             }
         }
         return -1;
     }
 
-    private int buscarPosPorUsuario(String usuario) {
-        for (int i = 0; i < conta; i++) {
-            if (Contratados[i].getUsuario().equals(usuario)) {
+    private int buscarPosPorUsuario(String usuario) 
+    {
+        for (int i = 0; i < conta; i++) 
+        {
+            if (Contratados[i].getUsuario().equals(usuario)) 
+            {
                 return i;
             }
         }
